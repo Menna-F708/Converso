@@ -1,0 +1,35 @@
+ 
+import Boxs from "../../../components/shared/Boxs";
+import Dashbordhome from "../../../components/shared/Lessons";
+import Buildcompanion from "@/components/sections/home/Start-learning-way";
+
+export default function page() {
+  return (
+    <div>
+      {/* <Navbar className="flex items-center gap-3 sm:gap-6 lg:gap-9 mr-4 sm:mr-10 lg:mr-20 text-[13px] sm:text-[15px] lg:text-[18px]">
+        <Link href="/home" className="text-[#FE5933]">
+          Home
+        </Link>
+        <Link href="/discover">Learning Companions</Link>
+        <Link href="/Journey">My Journey</Link>
+        <div className="flex flex-row justify-between items-center gap-[10px] bg-white h-[70px] sm:h-[80px] lg:h-[90px] px-4 sm:px-8 lg:px-0">
+          <Image src="/assets/image.png" width={36} height={36} alt="person" />
+          <button>
+            <Image src="/assets/Frame.jpg" width={24} height={24} alt="out" />
+          </button>
+        </div>
+      </Navbar> */}
+
+      <div className="bg-[#F9F9F9] min-h-screen">
+        <Boxs>Dashboard</Boxs>
+        <div className="flex flex-col xl:flex-row justify-center gap-5 px-4">
+          <Dashbordhome
+            title="Recently completed lessons"
+            className="w-full xl:w-[846px] xl:h-[734px] shrink-0"
+          />
+          <Buildcompanion />
+        </div>
+      </div>
+    </div>
+  );
+}
