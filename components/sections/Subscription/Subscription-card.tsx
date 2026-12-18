@@ -1,9 +1,16 @@
- type Feature = { text: string; included: boolean };
+"use client";
 
+import Link from "next/link";
+import { Show } from "@clerk/nextjs";
+import { CheckoutButton } from "@clerk/nextjs/experimental";
+type Feature = { text: string; included: boolean };
+const buttonClass =
+  "mt-auto flex h-[48px] w-full items-center justify-center gap-[10px] rounded-[14px] bg-[#FE5933] px-[10px] py-[14px] text-[16px] font-medium text-white";
 type Plan = {
   name: string;
   price: string;
   desc: string;
+  planId?: string; // <-- جديد
   bg: string;
   nameColor: string;
   iconColor: string;
@@ -36,6 +43,7 @@ const plans: Plan[] = [
   },
   {
     name: "Core Learner",
+    planId: "cplan_3NeCSHBidevRrNTPDFNujsNg4vl",
     price: "$12/mnt",
     desc: "More Companions. More growth.",
     bg: "bg-[#FFD96B]",
@@ -56,6 +64,7 @@ const plans: Plan[] = [
   },
   {
     name: "Pro Companion",
+    planId: "cplan_3NeCZJf9oGrJJRpCr72JKguDGVc",
     price: "$29/mnt",
     desc: "Your personal AI-powered academy.",
     bg: "bg-[#B9E3FF]",
@@ -152,49 +161,66 @@ function PlanIcon({ type, color }: { type: Plan["icon"]; color: string }) {
 export default function Subscriptioncard() {
   return (
     <div>
-        <div className="mt-10 flex w-full flex-col items-center gap-8 lg:mt-0 lg:flex-row lg:items-stretch xl:h-[588px] xl:w-[1280px]">
-          {plans.map((plan) => (
-            <div
-              key={plan.name}
-              className={`box-border flex w-full max-w-[405.33px] flex-col gap-[10px] rounded-[30px] border-black p-6 lg:flex-1 xl:h-[588px] ${plan.bg} ${
-                plan.popular ? "border-4" : "border-2"
-              }`}
-            >
-               <div className="mx-auto flex w-full max-w-[293.33px] flex-col items-center gap-2 text-center xl:h-[168px]">
-                <PlanIcon type={plan.icon} color={plan.iconColor} />
-                <h2
-                  className={`font-bricolage text-[18px] font-semibold ${plan.nameColor}`}
-                >
-                  {plan.name}
-                </h2>
-                <p className="font-bricolage text-[40px] font-bold leading-[110%] text-black">
-                  {plan.price}
-                </p>
-                <p className="text-[13px] text-[#111111]">{plan.desc}</p>
-              </div>
-
-               <ul className="flex w-full flex-col gap-6 px-[10px] py-5 xl:h-[264px]">
-                {plan.features.map((f) => (
-                  <li
-                    key={f.text}
-                    className="flex items-center gap-3 font-bricolage text-[16px] font-normal leading-[20px] tracking-[0%] align-middle text-black"
-                  >
-                    {f.included ? (
-                      <CheckIcon color={plan.checkColor} />
-                    ) : (
-                      <XIcon />
-                    )}
-                    {f.text}
-                  </li>
-                ))}
-              </ul>
-
-               <button className="mt-auto flex h-[48px] w-full items-center justify-center gap-[10px] rounded-[14px] bg-[#FE5933] px-[10px] py-[14px] text-[16px] font-medium text-white">
-                {plan.button}
-              </button>
+      <div className="mt-10 flex w-full flex-col items-center gap-8 lg:mt-0 lg:flex-row lg:items-stretch xl:h-[588px] xl:w-[1280px]">
+        {plans.map((plan) => (
+          <div
+            key={plan.name}
+            className={`box-border flex w-full max-w-[405.33px] flex-col gap-[10px] rounded-[30px] border-black p-6 lg:flex-1 xl:h-[588px] ${plan.bg} ${
+              plan.popular ? "border-4" : "border-2"
+            }`}
+          >
+            <div className="mx-auto flex w-full max-w-[293.33px] flex-col items-center gap-2 text-center xl:h-[168px]">
+              <PlanIcon type={plan.icon} color={plan.iconColor} />
+              <h2
+                className={`font-bricolage text-[18px] font-semibold ${plan.nameColor}`}
+              >
+                {plan.name}
+              </h2>
+              <p className="font-bricolage text-[40px] font-bold leading-[110%] text-black">
+                {plan.price}
+              </p>
+              <p className="text-[13px] text-[#111111]">{plan.desc}</p>
             </div>
-          ))}
-        </div>
+
+            <ul className="flex w-full flex-col gap-6 px-[10px] py-5 xl:h-[264px]">
+              {plan.features.map((f) => (
+                <li
+                  key={f.text}
+                  className="flex items-center gap-3 font-bricolage text-[16px] font-normal leading-[20px] tracking-[0%] align-middle text-black"
+                >
+                  {f.included ? (
+                    <CheckIcon color={plan.checkColor} />
+                  ) : (
+                    <XIcon />
+                  )}
+                  {f.text}
+                </li>
+              ))}
+            </ul>
+
+            {plan.planId ? (
+              <>
+                <Show when="signed-in">
+                  <CheckoutButton planId={plan.planId} planPeriod="month">
+                    <button className={`${buttonClass} mt-auto`}>
+                      {plan.button}
+                    </button>
+                  </CheckoutButton>
+                </Show>
+                <Show when="signed-out">
+                  <Link href="/sign-in" className={`${buttonClass} mt-auto`}>
+                    {plan.button}
+                  </Link>
+                </Show>
+              </>
+            ) : (
+              <Link href="/discover" className={`${buttonClass} mt-auto`}>
+                {plan.button}
+              </Link>
+            )}
+          </div>
+        ))}
+      </div>
     </div>
-  )
+  );
 }

@@ -8,11 +8,11 @@ import { LogOut } from "lucide-react";
 const links = [
   { href: "/home", label: "Home" },
   { href: "/discover", label: "Learning Companions" },
-];
+  
+ ];
 
-// خط اللينك من Figma: 18px / 24px / SemiBold
-const base = "text-[18px] leading-[24px] font-semibold tracking-normal";
-const ACTIVE = "text-[#FE5933]";
+ const base = "text-[18px] leading-[24px] font-semibold tracking-normal";
+const ACTIVE = "text-[#FE5933]"; 
 const INACTIVE = "text-black";
 
 function NavLinks() {

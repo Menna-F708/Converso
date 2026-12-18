@@ -8,6 +8,7 @@ export default function Home() {
       <Navbar className="flex items-center gap-3 sm:gap-6 lg:gap-9 mr-4 sm:mr-10 lg:mr-20 text-[13px] sm:text-[15px] lg:text-[18px]">
         <Link href="/home">Home</Link>
         <Link href="/discover">Learning Companions</Link>
+ 
         <button className="border border-black w-[99px] h-[38px] rounded-lg text-sm">
           Sign in
         </button>

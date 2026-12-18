@@ -10,7 +10,7 @@ export default function Page() {
       {/* <Navbar className="flex items-center gap-3 sm:gap-6 lg:gap-9 mr-4 sm:mr-10 lg:mr-20 text-[13px] sm:text-[15px] lg:text-[18px]">
         <Link href="/home">Home</Link>
         <Link href="/discover">Learning Companions</Link>
-        <Link href="/Journey" className="text-[#FE5933]">
+        <Link href="/journey" className="text-[#FE5933]">
           My Journey
         </Link>
         <div className="flex flex-row justify-between items-center gap-[10px] bg-white h-[70px] sm:h-[80px] lg:h-[90px] px-4 sm:px-8 lg:px-0">
@@ -21,7 +21,7 @@ export default function Page() {
         </div>
       </Navbar> */}
 
-    <Lesson/>
+      <Lesson />
     </div>
   );
 }
