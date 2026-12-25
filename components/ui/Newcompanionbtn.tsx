@@ -5,7 +5,7 @@ import { Plus } from "lucide-react";
 export default function Companionbtn() {
   const router = useRouter();
   function NewCompanion() {
-    router.push("/Companion");
+    router.push("/companion");
   }
   return (
     <div>

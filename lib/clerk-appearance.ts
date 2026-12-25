@@ -1,6 +1,6 @@
 export const clerkAppearance = {
   layout: {
-    logoImageUrl: "/images/logo.svg", // حطي اللوجو في public/images
+    logoImageUrl: "/images/logo.svg", 
     logoPlacement: "inside" as const,
     socialButtonsVariant: "blockButton" as const,
   },

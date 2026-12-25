@@ -1,9 +1,25 @@
 import { Bookmark } from "lucide-react";
 import Image from "next/image";
-import Completedlessons from "./Lessons";
-import { Children } from "react";
+import Link from "next/link";
 
-const boxes = [
+type Companion = {
+  id: string;
+  name: string;
+  subject: string;
+  topic: string;
+  duration: number;
+};
+
+type Box = {
+  id?: string;
+  label: string;
+  color: string;
+  text: string;
+  topic: string;
+  duration: string;
+};
+
+const staticBoxes: Box[] = [
   {
     label: "Science",
     color: "bg-[#E5D0FF]",
@@ -27,28 +43,63 @@ const boxes = [
   },
 ];
 
+const subjectColors: Record<string, string> = {
+  science: "bg-[#E5D0FF]",
+  math: "bg-[#FFDA6E]",
+  language: "bg-[#BDE7FF]",
+  coding: "bg-[#FFC8E4]",
+  history: "bg-[#FFD6A5]",
+};
+
+function colorFor(subject: string) {
+  const s = subject.toLowerCase();
+  const key = Object.keys(subjectColors).find((k) => s.includes(k));
+  return key ? subjectColors[key] : "bg-[#E5D0FF]";
+}
+
+function toBox(c: Companion): Box {
+  return {
+    id: c.id,
+    label: c.subject,
+    color: colorFor(c.subject),
+    text: c.name,
+    topic: `Topic: ${c.topic}`,
+    duration: `${c.duration} mins duration`,
+  };
+}
+
 export default function Dashbordhome({
   children,
+  companions,
 }: {
   children?: React.ReactNode;
+  companions?: Companion[];
 }) {
+  const boxes = companions ? companions.map(toBox) : staticBoxes;
+
   return (
-    <div className="w-full  py-6 sm:py-8">
+    <div className="w-full py-6 sm:py-8">
       <div className="w-full max-w-[1280px] mx-auto px-4 sm:px-8 xl:px-0 flex flex-col gap-5 sm:gap-[30px]">
         <h2 className="w-fit font-bricolage font-bold text-[24px] leading-[30px] sm:text-[30px] sm:leading-[36px] tracking-normal">
           {children}
         </h2>
 
+        {companions && boxes.length === 0 && (
+          <p className="text-center text-[16px] text-[#111111] py-10">
+            No companions found. Try another search or build your own.
+          </p>
+        )}
+
         {/* Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-[26px]">
           {boxes.map((box) => (
             <div
-              key={box.label}
+              key={box.id ?? box.label}
               className={`min-w-0 flex flex-col gap-4 border border-black p-4 sm:p-6 rounded-[20px] sm:rounded-[30px] ${box.color}`}
             >
               {/* Head */}
               <div className="w-full flex justify-between">
-                <div className="w-fit h-8 rounded-[10px] bg-[#151312] text-white text-[14px] leading-[20px] py-1.5 px-[14px] flex items-center justify-center">
+                <div className="w-fit h-8 rounded-[10px] bg-[#151312] text-white text-[14px] leading-[20px] py-1.5 px-[14px] flex items-center justify-center capitalize">
                   {box.label}
                 </div>
                 <button className="border-none bg-[#151312] w-8 h-8 shrink-0 rounded-[10px] p-1.5 flex items-center justify-center">
@@ -74,15 +125,18 @@ export default function Dashbordhome({
                   height={18}
                   alt="duration"
                 />
-                <p className="font-bricolage font-normal text-[16px] sm:text-[16px] leading-[20px] tracking-normal">
+                <p className="font-bricolage font-normal text-[16px] leading-[20px] tracking-normal">
                   {box.duration}
                 </p>
               </div>
 
               {/* Button */}
-              <button className="w-full h-11 rounded-[16px] py-3 px-2.5 flex items-center justify-center gap-2.5 bg-[#FE5933] text-white font-bricolage font-medium text-[16px] leading-[20px] tracking-normal">
+              <Link
+                href={box.id ? `/companion/${box.id}` : "/discover"}
+                className="w-full h-11 rounded-[16px] py-3 px-2.5 flex items-center justify-center gap-2.5 bg-[#FE5933] text-white font-bricolage font-medium text-[16px] leading-[20px] tracking-normal"
+              >
                 Launch Lesson
-              </button>
+              </Link>
             </div>
           ))}
         </div>
